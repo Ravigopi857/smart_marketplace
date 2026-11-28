@@ -1,0 +1,17 @@
+{
+  "session": "L28_T28",
+  "module": "Module 5",
+  "co": "CO5",
+  "coi": "COI 2",
+  "btl": 4,
+  "capability": "Circular Ring Buffer for Amortised O(1) Sliding State",
+  "input_fixture": {
+    "capacity": 200
+  },
+  "expected_result": "Fixed memory buffer with O(1) push; overwrites oldest entries without garbage collection spikes.",
+  "observed_result": {
+    "buffer_size": 200,
+    "total_appended": 250
+  },
+  "individual_explanation": "Circular ring buffer bounds memory strictly, avoiding heap fragmentation and GC pauses."
+}

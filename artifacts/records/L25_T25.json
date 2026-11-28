@@ -1,0 +1,17 @@
+{
+  "session": "L25_T25",
+  "module": "Module 5",
+  "co": "CO5",
+  "coi": "COI 1",
+  "btl": 4,
+  "capability": "Deterministic Event Stream Generation and Replayer",
+  "input_fixture": {
+    "replayed_events": 250
+  },
+  "expected_result": "Replay timestamped search, view, purchase events deterministically.",
+  "observed_result": {
+    "replayed_count": 250,
+    "sample_event_id": "EVT_000001"
+  },
+  "individual_explanation": "Deterministic event replayer ensures 100% reproducible stream processing benchmarks."
+}

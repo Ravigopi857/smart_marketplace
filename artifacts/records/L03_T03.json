@@ -1,0 +1,19 @@
+{
+  "session": "L03_T03",
+  "module": "Module 1",
+  "co": "CO1",
+  "coi": "COI 3",
+  "btl": 4,
+  "capability": "Amortised Analysis of Growing Event Storage",
+  "input_fixture": {
+    "appends": 16,
+    "initial_capacity": 1
+  },
+  "expected_result": "Copies bounded by 2N; potential function Phi(D) = 2*size - capacity proves O(1) amortized append.",
+  "observed_result": {
+    "total_copies": 31,
+    "final_capacity": 32,
+    "amortized_cost": "O(1)"
+  },
+  "individual_explanation": "Resizing capacity from 1->2->4->8->16->32 incurred copy bursts, but accounting credit ensured amortized cost remained strictly O(1)."
+}

@@ -1,0 +1,23 @@
+{
+  "session": "L34_T34",
+  "module": "Module 6",
+  "co": "CO6",
+  "coi": "COI 2",
+  "btl": 5,
+  "capability": "Primary-Replica Distributed Cluster Simulation & Read Routing",
+  "input_fixture": {
+    "shards": 3,
+    "replicas_per_shard": 2
+  },
+  "expected_result": "Writes committed to Primary; reads load-balanced across read replicas.",
+  "observed_result": {
+    "shard_counts": {
+      "shard-0": 5,
+      "shard-1": 5,
+      "shard-2": 10
+    },
+    "total_products": 20,
+    "std_dev_balance": 2.36
+  },
+  "individual_explanation": "Simulates horizontal scaling with primary write consistency and replica read distribution."
+}

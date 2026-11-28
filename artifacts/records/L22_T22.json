@@ -1,0 +1,21 @@
+{
+  "session": "L22_T22",
+  "module": "Module 4",
+  "co": "CO4",
+  "coi": "COI 3",
+  "btl": 4,
+  "capability": "Dense Vector Representation & Exact kNN Cosine Search",
+  "input_fixture": {
+    "query": "coding ultrabook",
+    "vector_dim": 32
+  },
+  "expected_result": "Exhaustive linear scan computes cosine similarity against all product vectors in O(N * D).",
+  "observed_result": {
+    "top_knn": [
+      "P002",
+      "P008",
+      "P013"
+    ]
+  },
+  "individual_explanation": "Exact kNN guarantees ground-truth nearest neighbors, serving as the recall evaluation oracle."
+}

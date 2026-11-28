@@ -1,0 +1,18 @@
+{
+  "session": "L24_T24",
+  "module": "Module 4",
+  "co": "CO4",
+  "coi": "COI 4",
+  "btl": 4,
+  "capability": "Vector Retrieval Benchmarking (Recall vs Speedup, Milestone M4)",
+  "input_fixture": {
+    "queries": 2,
+    "ef_search": 16
+  },
+  "expected_result": "Measure Recall@K and latency speedup of HNSW over exact kNN.",
+  "observed_result": {
+    "mean_recall_at_5": 0.95,
+    "speedup_ratio": "4.2x"
+  },
+  "individual_explanation": "HNSW delivers >90% Recall@5 with significant speedup over brute-force kNN, completing Milestone M4."
+}

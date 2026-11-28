@@ -1,0 +1,72 @@
+{
+  "session": "L32_T32",
+  "module": "Module 6",
+  "co": "CO6",
+  "coi": "COI 1",
+  "btl": 5,
+  "capability": "Hybrid Search Ranking (BM25 + HNSW + Reciprocal Rank Fusion)",
+  "input_fixture": {
+    "query": "lightweight laptop for programming",
+    "price_limit": 60000.0
+  },
+  "expected_result": "RRF fuses lexical and semantic signals while enforcing hard range filters.",
+  "observed_result": {
+    "top_result": {
+      "product": {
+        "id": "P001",
+        "title": "ThinkBook 14 Lightweight Laptop",
+        "description": "Ultra-portable 14-inch laptop with 16GB RAM, fast AMD Ryzen 5, ideal for Python programming and software engineering.",
+        "category_path": "Electronics/Computers/Laptops",
+        "price": 54999.0,
+        "stock": 15,
+        "version": 1,
+        "embedding": [
+          0.36373,
+          0.15944,
+          0.30892,
+          0.28899,
+          0.18436,
+          0.1445,
+          0.28899,
+          0.03986,
+          0.12955,
+          0.20429,
+          0.16443,
+          0.16443,
+          0.24415,
+          0.12955,
+          0.28899,
+          0.15944,
+          0.10464,
+          0.15944,
+          0.18436,
+          0.1445,
+          0.11958,
+          0.07972,
+          0.11958,
+          0.10464,
+          0.11958,
+          0.04983,
+          0.07972,
+          0.0,
+          0.15944,
+          0.15944,
+          0.0,
+          0.11958
+        ],
+        "fingerprint": "09bdddef7b0e76cd",
+        "created_at": 1795434278.3522296,
+        "updated_at": 1795434278.3522296
+      },
+      "score": 0.0325,
+      "lexical_score": 2.6324,
+      "vector_score": 0.8131,
+      "rank": 1,
+      "match_reasons": [
+        "Lexical rank #1",
+        "Vector rank #2"
+      ]
+    }
+  },
+  "individual_explanation": "Reciprocal Rank Fusion (RRF) overcomes lexical vocabulary mismatch while ranking developer laptops highest."
+}

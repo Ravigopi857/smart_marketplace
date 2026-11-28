@@ -1,0 +1,22 @@
+{
+  "session": "L13_T13",
+  "module": "Module 3",
+  "co": "CO3",
+  "coi": "COI 1",
+  "btl": 4,
+  "capability": "Space-Efficient Membership Pre-filter (Bloom Filter Design)",
+  "input_fixture": {
+    "expected_elements": 1000,
+    "target_fp_rate": 0.01
+  },
+  "expected_result": "Optimal m and k computed via Kirsch-Mitzenmacher double hashing.",
+  "observed_result": {
+    "bit_array_size_m": 9585,
+    "hash_functions_k": 6,
+    "items_inserted": 20,
+    "set_bits": 119,
+    "bit_density": 0.0124,
+    "theoretical_fp_rate": 0.0
+  },
+  "individual_explanation": "Bloom filter dimensions bit array m and k hash functions to balance memory versus false positive risk."
+}

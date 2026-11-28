@@ -1,0 +1,16 @@
+{
+  "session": "L26_T26",
+  "module": "Module 5",
+  "co": "CO5",
+  "coi": "COI 1",
+  "btl": 4,
+  "capability": "Tumbling Window Stream Processing (Fixed Time Buckets)",
+  "input_fixture": {
+    "window_size_sec": 60.0
+  },
+  "expected_result": "Non-overlapping windows emit periodic aggregated event counts and revenue.",
+  "observed_result": {
+    "closed_windows_count": 6
+  },
+  "individual_explanation": "Tumbling windows slice continuous streams into discrete intervals for batch emission."
+}

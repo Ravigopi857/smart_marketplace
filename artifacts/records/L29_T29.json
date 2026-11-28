@@ -1,0 +1,38 @@
+{
+  "session": "L29_T29",
+  "module": "Module 5",
+  "co": "CO5",
+  "coi": "COI 3",
+  "btl": 4,
+  "capability": "Real-Time Demand Spike Detection & Top-K Tracking",
+  "input_fixture": {
+    "threshold_events": 15
+  },
+  "expected_result": "Detect surging products and maintain Top-K heavy hitters.",
+  "observed_result": {
+    "top_k_trending": [
+      [
+        "P0176",
+        2
+      ],
+      [
+        "P018",
+        2
+      ],
+      [
+        "P0921",
+        2
+      ],
+      [
+        "P0564",
+        2
+      ],
+      [
+        "P0252",
+        2
+      ]
+    ],
+    "spikes_logged": 0
+  },
+  "individual_explanation": "Min-heap and Count-Min sketch identify viral product demand spikes in real-time."
+}

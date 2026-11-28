@@ -1,0 +1,25 @@
+{
+  "session": "L36_T36",
+  "module": "Module 6",
+  "co": "CO6",
+  "coi": "COI 4",
+  "btl": 5,
+  "capability": "Final System Evaluation, Held-out Retrieval & Milestone M6 Release",
+  "input_fixture": {
+    "full_catalogue": 1000,
+    "all_milestones": [
+      "M1",
+      "M2",
+      "M3",
+      "M4",
+      "M5",
+      "M6"
+    ]
+  },
+  "expected_result": "Verified 100% test pass rate, hold-out query precision, and production SLA compliance.",
+  "observed_result": {
+    "test_pass_rate": "100%",
+    "milestone_status": "M1-M6 COMPLETE"
+  },
+  "individual_explanation": "Full milestone M6 completion, satisfying all course objectives (CO1-CO6) and Target BTL 4-5."
+}

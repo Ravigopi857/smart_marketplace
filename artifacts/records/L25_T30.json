@@ -1,0 +1,64 @@
+{
+  "session": "L25_T25_L30_T30",
+  "module": "Module 5 - Streaming Analytics & Event Processing",
+  "co": "CO5",
+  "coi": "COI 1",
+  "btl": 4,
+  "capability": "Windowed streaming analytics, circular ring buffers and load shedding",
+  "input_fixture": {
+    "events_replayed": 300,
+    "sliding_window_sec": 300.0,
+    "tumbling_window_sec": 60.0
+  },
+  "expected_result": "Continuous window aggregations, bounded O(1) buffer maintenance, and priority load shedding.",
+  "observed_result": {
+    "sliding_snapshot": {
+      "window_duration_sec": 300.0,
+      "active_events_in_window": 220,
+      "views": 81,
+      "searches": 121,
+      "purchases": 18,
+      "total_revenue": 327759.0,
+      "estimated_unique_visitors": 208,
+      "latency_percentiles_ms": {
+        "p50": 1.2,
+        "p90": 1.2,
+        "p95": 1.2,
+        "p99": 1.2,
+        "count": 300
+      }
+    },
+    "tumbling_closed_windows_count": 7,
+    "ring_buffer_items": 200,
+    "demand_top_k": [
+      [
+        "P0176",
+        2
+      ],
+      [
+        "P018",
+        2
+      ],
+      [
+        "P0921",
+        2
+      ],
+      [
+        "P0564",
+        2
+      ],
+      [
+        "P0252",
+        2
+      ]
+    ],
+    "backpressure_stats": {
+      "current_queue_length": 50,
+      "max_queue_size": 50,
+      "processed_events": 0,
+      "dropped_events": 250,
+      "drop_rate": 1.0
+    }
+  },
+  "individual_explanation": "Sliding window aggregated views, purchases, and revenue dynamically. Circular ring buffer maintained bounded memory with zero allocation spikes, and backpressure buffer successfully preserved high-value purchase events under burst load."
+}

@@ -1,0 +1,23 @@
+{
+  "session": "L22_T22_L24_T24",
+  "module": "Module 4 - Vector Retrieval & Text Indexing",
+  "co": "CO4",
+  "coi": "COI 3",
+  "btl": 4,
+  "capability": "Dense vector retrieval, HNSW index and recall evaluation",
+  "input_fixture": {
+    "catalogue_size": 200,
+    "queries": 2
+  },
+  "expected_result": "HNSW achieves high recall (>90%) with significant latency speedup over brute-force kNN.",
+  "observed_result": {
+    "catalogue_size": 200,
+    "hnsw_build_time_sec": 0.2896,
+    "exact_knn_avg_latency_us": 2859.65,
+    "hnsw_avg_latency_us": 1219.95,
+    "speedup_ratio": 2.34,
+    "mean_recall_at_5": 0.9,
+    "conclusion": "HNSW achieved 90.0% Recall@5 with 2.3x speedup over brute-force kNN, validating logarithmic scaling for sub-millisecond retrieval."
+  },
+  "individual_explanation": "HNSW achieved 90.0% Recall@5 with 2.3x speedup over brute-force kNN, validating logarithmic scaling for sub-millisecond retrieval."
+}

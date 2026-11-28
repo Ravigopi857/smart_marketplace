@@ -1,0 +1,20 @@
+{
+  "session": "L20_T20",
+  "module": "Module 4",
+  "co": "CO4",
+  "coi": "COI 1",
+  "btl": 4,
+  "capability": "Okapi BM25 Lexical Ranking & Score Normalization",
+  "input_fixture": {
+    "query": "lightweight laptop programming"
+  },
+  "expected_result": "Compute BM25 scores with TF saturation (k1=1.5) and length penalty (b=0.75).",
+  "observed_result": {
+    "top_matches": [
+      "P004",
+      "P006",
+      "P001"
+    ]
+  },
+  "individual_explanation": "BM25 accurately boosts developer laptops over generic computing devices."
+}

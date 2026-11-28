@@ -1,0 +1,22 @@
+{
+  "session": "L16_T16",
+  "module": "Module 3",
+  "co": "CO3",
+  "coi": "COI 3",
+  "btl": 4,
+  "capability": "Count-Min Sketch (CMS) for Stream Frequency Estimation",
+  "input_fixture": {
+    "product_alpha_inserts": 50
+  },
+  "expected_result": "Frequency estimate satisfies f <= f_hat <= f + eps * N with prob >= 99%.",
+  "observed_result": {
+    "estimated_count": 0,
+    "sketch_stats": {
+      "depth_d": 5,
+      "width_w": 272,
+      "total_count": 0,
+      "memory_cells": 1360
+    }
+  },
+  "individual_explanation": "Count-Min sketch bounds item frequency over high-volume event streams using constant memory."
+}

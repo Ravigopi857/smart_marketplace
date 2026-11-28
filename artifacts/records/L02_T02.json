@@ -1,0 +1,24 @@
+{
+  "session": "L02_T02",
+  "module": "Module 1",
+  "co": "CO1",
+  "coi": "COI 2",
+  "btl": 4,
+  "capability": "Hardware Performance Bottlenecks & Cache Locality",
+  "input_fixture": {
+    "size": 500,
+    "iterations": 20
+  },
+  "expected_result": "Contiguous array outperforms pointer indirection due to hardware cache line prefetching.",
+  "observed_result": {
+    "catalog_size": 500,
+    "iterations": 20,
+    "object_list_scan_sec": 0.000333,
+    "contiguous_array_scan_sec": 8.4e-05,
+    "branch_free_scan_sec": 0.00012,
+    "scattered_list_scan_sec": 9.2e-05,
+    "speedup_contig_vs_scattered": 1.09,
+    "bottleneck_diagnosis": "Pointer chasing and cache misses dominate the scattered list scan. Contiguous memory layout provides spatial locality and cache-line prefetching."
+  },
+  "individual_explanation": "Contiguous array scan achieved 1.09x speedup over pointer chasing due to spatial locality and prefetching."
+}

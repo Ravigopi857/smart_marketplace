@@ -1,0 +1,17 @@
+{
+  "session": "L14_T14",
+  "module": "Module 3",
+  "co": "CO3",
+  "coi": "COI 1",
+  "btl": 4,
+  "capability": "Bloom Filter Empirical vs Theoretical False Positive Validation",
+  "input_fixture": {
+    "tested_negatives": 1000
+  },
+  "expected_result": "Empirical false positive rate matches theoretical bound <= 1.0%; zero false negatives.",
+  "observed_result": {
+    "empirical_fp_rate_pct": 0.0,
+    "theoretical_fp_rate_pct": 0.0
+  },
+  "individual_explanation": "Testing 1000 non-existent keys verified zero false negatives and negligible false positive rate."
+}

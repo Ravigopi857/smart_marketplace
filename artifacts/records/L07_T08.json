@@ -1,0 +1,29 @@
+{
+  "session": "L07_T07_L08_T08",
+  "module": "Module 2 - Exact Range, Category Path, and Versioned History Services",
+  "co": "CO2",
+  "coi": "COI 1",
+  "btl": 4,
+  "capability": "Hierarchical category-path trie prefix queries",
+  "input_fixture": {
+    "query_prefix": "Electronics/Computers/Laptops",
+    "catalogue": 20
+  },
+  "expected_result": "Return all product IDs belonging to the Laptops category subtree in O(Depth) time.",
+  "observed_result": {
+    "returned_ids": [
+      "P001",
+      "P002",
+      "P003",
+      "P004",
+      "P005",
+      "P006",
+      "P007",
+      "P008",
+      "P009",
+      "P010"
+    ],
+    "count": 10
+  },
+  "individual_explanation": "Category trie resolved the prefix path in O(D) time where D=3 path segments, returning 10 matching laptops without scanning unrelated accessories or furniture."
+}

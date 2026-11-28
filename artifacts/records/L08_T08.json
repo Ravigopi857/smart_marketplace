@@ -1,0 +1,16 @@
+{
+  "session": "L08_T08",
+  "module": "Module 2",
+  "co": "CO2",
+  "coi": "COI 1",
+  "btl": 4,
+  "capability": "Category Subtree Traversal & Path Prefix Querying",
+  "input_fixture": {
+    "query_path": "Electronics/Computers/Laptops"
+  },
+  "expected_result": "Subtree query returns all descendant product IDs in O(Depth) time.",
+  "observed_result": {
+    "descendants_count": 10
+  },
+  "individual_explanation": "Prefix lookup resolves in O(D) time without visiting unrelated accessory or home categories."
+}

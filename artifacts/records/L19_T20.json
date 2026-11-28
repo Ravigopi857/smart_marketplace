@@ -1,0 +1,41 @@
+{
+  "session": "L19_T19_L20_T20",
+  "module": "Module 4 - Vector Retrieval & Text Indexing",
+  "co": "CO4",
+  "coi": "COI 1",
+  "btl": 4,
+  "capability": "Inverted index and Okapi BM25 lexical ranking",
+  "input_fixture": {
+    "query": "lightweight laptop programming",
+    "top_k": 5
+  },
+  "expected_result": "Developer laptops rank highest based on term frequency and document length normalization.",
+  "observed_result": [
+    {
+      "id": "P004",
+      "title": "MacBook Air M2 Lightweight Programming Laptop",
+      "score": 2.6009
+    },
+    {
+      "id": "P006",
+      "title": "Lenovo IdeaPad Slim 3 Coding Laptop",
+      "score": 2.4621
+    },
+    {
+      "id": "P001",
+      "title": "ThinkBook 14 Lightweight Laptop",
+      "score": 2.3393
+    },
+    {
+      "id": "P009",
+      "title": "ThinkBook 14 Lightweight Laptop - Best Price",
+      "score": 2.1602
+    },
+    {
+      "id": "P003",
+      "title": "ASUS VivoBook 15 Developer Edition",
+      "score": 2.082
+    }
+  ],
+  "individual_explanation": "Okapi BM25 scored products using inverse document frequency and length normalization. Developer laptops with matching keywords received high positive scores, while non-tech categories received zero score."
+}

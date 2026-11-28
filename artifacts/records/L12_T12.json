@@ -1,0 +1,30 @@
+{
+  "session": "L12_T12",
+  "module": "Module 2",
+  "co": "CO2",
+  "coi": "COI 3",
+  "btl": 4,
+  "capability": "Multi-Version Catalogue Diffing & Milestone M2 Evaluation",
+  "input_fixture": {
+    "v_old": 1,
+    "v_new": 2
+  },
+  "expected_result": "Compute exact modifications, historical totals, and catalogue checksum.",
+  "observed_result": {
+    "version_from": 1,
+    "version_to": 2,
+    "added_count": 0,
+    "removed_count": 0,
+    "modified_count": 1,
+    "modifications": [
+      {
+        "product_id": "P001",
+        "old_price": 54999.0,
+        "new_price": 51999.0,
+        "old_stock": 15,
+        "new_stock": 40
+      }
+    ]
+  },
+  "individual_explanation": "Persistent version tree enables time-travel auditability and valuation tracking for Milestone M2."
+}

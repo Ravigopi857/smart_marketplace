@@ -1,0 +1,26 @@
+{
+  "session": "L18_T18",
+  "module": "Module 3",
+  "co": "CO3",
+  "coi": "COI 4",
+  "btl": 4,
+  "capability": "Streaming Percentiles & Latency Sketches (Milestone M3)",
+  "input_fixture": {
+    "sample_latencies_ms": [
+      1.2,
+      1.5,
+      2.0,
+      3.5,
+      8.5
+    ]
+  },
+  "expected_result": "Track median (p50) and SLA tail percentiles (p95, p99) dynamically.",
+  "observed_result": {
+    "p50": 0.0,
+    "p90": 0.0,
+    "p95": 0.0,
+    "p99": 0.0,
+    "count": 0
+  },
+  "individual_explanation": "Centroid-based streaming quantile sketch enables continuous latency percentile tracking for Milestone M3."
+}

@@ -1,0 +1,18 @@
+{
+  "session": "L17_T17",
+  "module": "Module 3",
+  "co": "CO3",
+  "coi": "COI 3",
+  "btl": 4,
+  "capability": "HyperLogLog (HLL) Unique Visitor Cardinality Estimation",
+  "input_fixture": {
+    "distinct_users": 500,
+    "stream_events": 750
+  },
+  "expected_result": "Estimate within ~3.25% standard error using harmonic mean and 1024 registers.",
+  "observed_result": {
+    "hll_estimate": 498,
+    "expected_error_pct": 3.25
+  },
+  "individual_explanation": "HyperLogLog estimates cardinality using register bit patterns, saving 99% memory compared to exact sets."
+}

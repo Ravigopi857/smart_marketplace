@@ -1,0 +1,34 @@
+{
+  "session": "L10_T10",
+  "module": "Module 2",
+  "co": "CO2",
+  "coi": "COI 2",
+  "btl": 4,
+  "capability": "Multi-Attribute Range Querying (Price and Stock Filters)",
+  "input_fixture": {
+    "max_price": 60000.0,
+    "in_stock_only": true
+  },
+  "expected_result": "Combined filter returns only in-stock products within budget limit.",
+  "observed_result": {
+    "matching_in_stock": [
+      "P015",
+      "P014",
+      "P017",
+      "P020",
+      "P018",
+      "P011",
+      "P012",
+      "P019",
+      "P016",
+      "P007",
+      "P013",
+      "P003",
+      "P009",
+      "P001",
+      "P008",
+      "P002"
+    ]
+  },
+  "individual_explanation": "Evaluates price binary search followed by stock condition filter pushdown."
+}

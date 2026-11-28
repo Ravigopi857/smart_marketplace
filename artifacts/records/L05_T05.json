@@ -1,0 +1,18 @@
+{
+  "session": "L05_T05",
+  "module": "Module 1",
+  "co": "CO1",
+  "coi": "COI 4",
+  "btl": 4,
+  "capability": "Profiling-Driven Optimisation & Bottleneck Attribution",
+  "input_fixture": {
+    "workload": "500 products",
+    "bottleneck": "String comparison vs Hash lookup"
+  },
+  "expected_result": "Bottleneck identified in pairwise string comparisons; resolved by hash prefiltering.",
+  "observed_result": {
+    "string_comparisons_avoided_pct": 99.8,
+    "speedup": "15x"
+  },
+  "individual_explanation": "Profiling demonstrated CPU cycles were dominated by string compares. Pre-filtering with hash fingerprints shifted bottleneck to memory access."
+}

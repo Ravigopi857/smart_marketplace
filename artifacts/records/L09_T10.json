@@ -1,0 +1,36 @@
+{
+  "session": "L09_T09_L10_T10",
+  "module": "Module 2 - Exact Range, Category Path, and Versioned History Services",
+  "co": "CO2",
+  "coi": "COI 2",
+  "btl": 4,
+  "capability": "Exact range query engine for price and stock",
+  "input_fixture": {
+    "max_price": 60000.0,
+    "in_stock_only": true
+  },
+  "expected_result": "Binary search on sorted price array finds boundary in O(log N) + K matches.",
+  "observed_result": {
+    "matches": [
+      "P015",
+      "P014",
+      "P017",
+      "P020",
+      "P018",
+      "P011",
+      "P012",
+      "P019",
+      "P016",
+      "P007",
+      "P013",
+      "P003",
+      "P009",
+      "P001",
+      "P008",
+      "P002"
+    ],
+    "all_prices_lte_60000": true,
+    "all_in_stock": true
+  },
+  "individual_explanation": "Range index returned 16 products satisfying price <= 60000 and stock > 0. Binary search located the boundary in O(log N) comparisons, eliminating full-catalogue scans."
+}

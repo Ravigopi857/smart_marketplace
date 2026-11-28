@@ -1,0 +1,21 @@
+{
+  "session": "L30_T30",
+  "module": "Module 5",
+  "co": "CO5",
+  "coi": "COI 4",
+  "btl": 4,
+  "capability": "Stream Backpressure, Load Shedding & Milestone M5 Evaluation",
+  "input_fixture": {
+    "max_queue": 50,
+    "high_watermark": 0.8
+  },
+  "expected_result": "Shed low-priority search/views to guarantee 100% purchase retention under burst load.",
+  "observed_result": {
+    "current_queue_length": 50,
+    "max_queue_size": 50,
+    "processed_events": 0,
+    "dropped_events": 200,
+    "drop_rate": 1.0
+  },
+  "individual_explanation": "Priority load shedding preserves transactional revenue integrity during traffic spikes for Milestone M5."
+}

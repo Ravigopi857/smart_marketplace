@@ -1,0 +1,22 @@
+{
+  "session": "L07_T07",
+  "module": "Module 2",
+  "co": "CO2",
+  "coi": "COI 1",
+  "btl": 4,
+  "capability": "Category Path Hierarchical Trie Indexing",
+  "input_fixture": {
+    "category_path": "Electronics/Computers/Laptops",
+    "catalogue": 20
+  },
+  "expected_result": "Trie insertion builds prefix paths with shared segments.",
+  "observed_result": {
+    "root_subcategories": [
+      "Electronics",
+      "Books",
+      "Office",
+      "Home"
+    ]
+  },
+  "individual_explanation": "Trie nodes decompose hierarchical slash-delimited paths, providing structured category taxonomy."
+}

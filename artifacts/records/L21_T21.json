@@ -1,0 +1,20 @@
+{
+  "session": "L21_T21",
+  "module": "Module 4",
+  "co": "CO4",
+  "coi": "COI 2",
+  "btl": 4,
+  "capability": "Suffix Array Substring Lookup with Binary Search",
+  "input_fixture": {
+    "pattern": "ryzen"
+  },
+  "expected_result": "Binary search on suffix array locates all occurrences in O(|P| log N).",
+  "observed_result": {
+    "occurrences": [
+      "P001",
+      "P006",
+      "P009"
+    ]
+  },
+  "individual_explanation": "Suffix array allows exact substring matching across titles and descriptions without full-text regex scanning."
+}

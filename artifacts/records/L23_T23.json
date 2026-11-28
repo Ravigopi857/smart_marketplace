@@ -1,0 +1,19 @@
+{
+  "session": "L23_T23",
+  "module": "Module 4",
+  "co": "CO4",
+  "coi": "COI 3",
+  "btl": 4,
+  "capability": "Hierarchical Navigable Small World (HNSW) Graph Construction",
+  "input_fixture": {
+    "layers": 4,
+    "m": 8,
+    "ef_construction": 32
+  },
+  "expected_result": "Multi-layer skip-graph with greedy upper-layer routing and base-layer clustering.",
+  "observed_result": {
+    "max_level": 2,
+    "nodes_indexed": 20
+  },
+  "individual_explanation": "HNSW builds hierarchical small-world clusters, enabling sub-linear O(log N) vector retrieval."
+}

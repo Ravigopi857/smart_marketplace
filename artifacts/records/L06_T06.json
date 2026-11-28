@@ -1,0 +1,49 @@
+{
+  "session": "L06_T06",
+  "module": "Module 1",
+  "co": "CO1",
+  "coi": "COI 4",
+  "btl": 4,
+  "capability": "Computational Model Selection & Milestone M1 Evaluation",
+  "input_fixture": {
+    "sizes": [
+      20,
+      100,
+      500,
+      1000
+    ]
+  },
+  "expected_result": "Linear scan preferred for N<=20; indexed lookups required beyond N=100.",
+  "observed_result": {
+    "milestone": "M1",
+    "description": "Baseline performance evidence and crossover point determination.",
+    "findings": "For small catalogues (N <= 20), linear scan incurs low overhead and no memory indexing penalty. Beyond N = 100, linear scan time grows linearly O(N), making indexed lookups O(1) or range trees O(log N) essential for sub-millisecond SLAs.",
+    "benchmarks": [
+      {
+        "catalogue_size": 20,
+        "scan_latency_us": 3.81,
+        "hash_lookup_latency_us": 0.1,
+        "scan_over_hash_ratio": 38.8
+      },
+      {
+        "catalogue_size": 100,
+        "scan_latency_us": 16.16,
+        "hash_lookup_latency_us": 0.08,
+        "scan_over_hash_ratio": 207.2
+      },
+      {
+        "catalogue_size": 500,
+        "scan_latency_us": 79.43,
+        "hash_lookup_latency_us": 0.08,
+        "scan_over_hash_ratio": 957.0
+      },
+      {
+        "catalogue_size": 1000,
+        "scan_latency_us": 160.14,
+        "hash_lookup_latency_us": 0.08,
+        "scan_over_hash_ratio": 2001.7
+      }
+    ]
+  },
+  "individual_explanation": "Crossover benchmarks demonstrate linear scan is competitive at N<=20 (~2 us), but hash indexing dominates at scale, establishing Milestone M1."
+}

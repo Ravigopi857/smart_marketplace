@@ -1,0 +1,17 @@
+{
+  "session": "L33_T33",
+  "module": "Module 6",
+  "co": "CO6",
+  "coi": "COI 2",
+  "btl": 5,
+  "capability": "Consistent Hashing Ring with Virtual Nodes",
+  "input_fixture": {
+    "shards": 3,
+    "vnodes": 64
+  },
+  "expected_result": "Hash ring maps product IDs to physical shards with uniform balance.",
+  "observed_result": {
+    "vnodes_total": 192
+  },
+  "individual_explanation": "Virtual nodes minimize partition variance across shards, preventing hot-spotting."
+}

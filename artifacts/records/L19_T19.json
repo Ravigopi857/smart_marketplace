@@ -1,0 +1,16 @@
+{
+  "session": "L19_T19",
+  "module": "Module 4",
+  "co": "CO4",
+  "coi": "COI 1",
+  "btl": 4,
+  "capability": "Lexical Tokenization and Inverted Index Postings List",
+  "input_fixture": {
+    "catalogue_size": 20
+  },
+  "expected_result": "Tokenized terms map to document frequency and posting records.",
+  "observed_result": {
+    "indexed_terms_count": 252
+  },
+  "individual_explanation": "Postings list records term frequencies per product for fast inverted lookups."
+}

@@ -1,0 +1,21 @@
+{
+  "session": "L13_T13_L14_T14",
+  "module": "Module 3 - Compact Summaries and Duplicate Detection",
+  "co": "CO3",
+  "coi": "COI 1",
+  "btl": 4,
+  "capability": "Bloom filter membership prefilter",
+  "input_fixture": {
+    "items_inserted": 20,
+    "negatives_tested": 1000,
+    "target_fp_rate": 0.01
+  },
+  "expected_result": "Zero false negatives; empirical false positive rate <= 1%.",
+  "observed_result": {
+    "all_true_positives_found": true,
+    "empirical_false_positives": 0,
+    "empirical_fp_rate": 0.0,
+    "theoretical_fp_rate": 3.7088584694661604e-12
+  },
+  "individual_explanation": "Bloom filter validated zero false negatives across all 20 products. Empirical false positive rate was measured at 0.00%, matching theoretical double-hashing bounds."
+}

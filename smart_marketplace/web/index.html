@@ -1,0 +1,872 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Marketplace Search & Real-Time Analytics System</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0d1117;
+      --surface: #161b22;
+      --surface-border: #30363d;
+      --primary: #238636;
+      --primary-hover: #2ea043;
+      --blue: #58a6ff;
+      --purple: #bc8cff;
+      --orange: #f0883e;
+      --red: #f85149;
+      --text: #c9d1d9;
+      --text-muted: #8b949e;
+      --text-heading: #f0f6fc;
+      --card-bg: #21262d;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--surface-border);
+      padding: 16px 32px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .header-title h1 {
+      font-size: 1.25rem;
+      color: var(--text-heading);
+      font-weight: 700;
+    }
+
+    .header-title p {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .badges {
+      display: flex;
+      gap: 12px;
+      font-size: 0.8rem;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .badge {
+      background: var(--card-bg);
+      padding: 4px 10px;
+      border-radius: 12px;
+      border: 1px solid var(--surface-border);
+    }
+
+    .badge.green {
+      border-color: var(--primary);
+      color: #7ee787;
+    }
+
+    .badge.blue {
+      border-color: var(--blue);
+      color: var(--blue);
+    }
+
+    .badge.purple {
+      border-color: var(--purple);
+      color: var(--purple);
+    }
+
+    .nav-tabs {
+      display: flex;
+      background: var(--surface);
+      border-bottom: 1px solid var(--surface-border);
+      padding: 0 32px;
+      gap: 8px;
+    }
+
+    .tab-btn {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      padding: 12px 18px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      cursor: pointer;
+      border-bottom: 2px solid transparent;
+      transition: all 0.2s;
+    }
+
+    .tab-btn:hover {
+      color: var(--text-heading);
+    }
+
+    .tab-btn.active {
+      color: var(--blue);
+      border-bottom-color: var(--blue);
+    }
+
+    main {
+      padding: 24px 32px;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .tab-content {
+      display: none;
+    }
+
+    .tab-content.active {
+      display: block;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--surface-border);
+      border-radius: 8px;
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+
+    .card h2 {
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--text-heading);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .card p.desc {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    input[type="text"],
+    input[type="number"],
+    select,
+    textarea {
+      width: 100%;
+      background: var(--card-bg);
+      border: 1px solid var(--surface-border);
+      border-radius: 6px;
+      padding: 8px 12px;
+      color: var(--text-heading);
+      font-family: inherit;
+      font-size: 0.88rem;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      outline: none;
+      border-color: var(--blue);
+    }
+
+    .btn {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      padding: 9px 18px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .btn:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn.btn-blue {
+      background: #1f6feb;
+    }
+
+    .btn.btn-blue:hover {
+      background: #388bfd;
+    }
+
+    .btn.btn-purple {
+      background: #8957e5;
+    }
+
+    .btn.btn-purple:hover {
+      background: #a371f7;
+    }
+
+    .stat-box {
+      background: var(--card-bg);
+      border: 1px solid var(--surface-border);
+      border-radius: 6px;
+      padding: 16px;
+      text-align: center;
+    }
+
+    .stat-val {
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--text-heading);
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .stat-label {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-top: 4px;
+    }
+
+    .product-card {
+      background: var(--card-bg);
+      border: 1px solid var(--surface-border);
+      border-radius: 6px;
+      padding: 16px;
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+    }
+
+    .product-card h3 {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text-heading);
+    }
+
+    .product-meta {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin: 4px 0 8px 0;
+    }
+
+    .product-price {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #7ee787;
+      font-family: 'JetBrains Mono', monospace;
+      text-align: right;
+    }
+
+    .product-stock {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      text-align: right;
+    }
+
+    .product-tags {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: 6px;
+    }
+
+    .tag {
+      background: #233547;
+      color: var(--blue);
+      border-radius: 4px;
+      padding: 2px 6px;
+      font-size: 0.72rem;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .tag.green {
+      background: #1c3d28;
+      color: #7ee787;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.82rem;
+    }
+
+    th,
+    td {
+      border: 1px solid var(--surface-border);
+      padding: 8px 12px;
+      text-align: left;
+    }
+
+    th {
+      background: var(--card-bg);
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    pre {
+      background: #090d13;
+      padding: 12px;
+      border-radius: 6px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8rem;
+      overflow-x: auto;
+      border: 1px solid var(--surface-border);
+      color: #79c0ff;
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="header-title">
+      <h1>Smart Marketplace Search & Real-Time Analytics System</h1>
+      <p>Algorithm Engineering for Data Systems | 26CS5206E | Production Prototype</p>
+    </div>
+    <div class="badges">
+      <div class="badge green" id="badge-version">Catalogue: v1</div>
+      <div class="badge blue" id="badge-products">Products: 1,000</div>
+      <div class="badge purple" id="badge-status">System: Online</div>
+    </div>
+  </header>
+
+  <div class="nav-tabs">
+    <button class="tab-btn active" onclick="switchTab('tab-customer')">Customer Search</button>
+    <button class="tab-btn" onclick="switchTab('tab-manager')">Catalogue Manager</button>
+    <button class="tab-btn" onclick="switchTab('tab-analyst')">Analyst & Streaming</button>
+    <button class="tab-btn" onclick="switchTab('tab-workbench')">Algorithm Workbench (M1-M6)</button>
+  </div>
+
+  <main>
+    <!-- TAB 1: CUSTOMER SEARCH -->
+    <div id="tab-customer" class="tab-content active">
+      <div class="grid-2">
+        <div class="card">
+          <h2>Customer Query & Search Filters</h2>
+          <p class="desc">Query marketplace products with range filters, category trie pushdown, and hybrid ranking.</p>
+
+          <div class="form-group">
+            <label>Search Query</label>
+            <input type="text" id="cust-query" value="lightweight laptop for programming">
+          </div>
+          <div class="grid-2">
+            <div class="form-group">
+              <label>Price Limit (INR)</label>
+              <input type="number" id="cust-max-price" value="60000">
+            </div>
+            <div class="form-group">
+              <label>Category Prefix Path</label>
+              <select id="cust-category">
+                <option value="Electronics/Computers/Laptops">Electronics/Computers/Laptops</option>
+                <option value="Electronics">Electronics (All)</option>
+                <option value="Electronics/Accessories">Electronics/Accessories</option>
+                <option value="Books/Education">Books/Education</option>
+                <option value="">Any Category</option>
+              </select>
+            </div>
+          </div>
+          <div class="grid-2">
+            <div class="form-group">
+              <label>Ranking & Retrieval Method</label>
+              <select id="cust-method">
+                <option value="hybrid">Hybrid Fusion (BM25 + HNSW + RRF)</option>
+                <option value="bm25">Lexical Okapi BM25</option>
+                <option value="vector">Dense Vector Cosine (HNSW)</option>
+                <option value="exact_scan">Baseline Exact Linear Scan</option>
+              </select>
+            </div>
+            <div class="form-group" style="display:flex; align-items:center; gap:8px; margin-top:24px;">
+              <input type="checkbox" id="cust-in-stock" checked>
+              <label for="cust-in-stock" style="margin:0; cursor:pointer;">In-Stock Only (stock > 0)</label>
+            </div>
+          </div>
+
+          <button class="btn btn-blue" style="width:100%; margin-top:10px;" onclick="runCustomerSearch()">
+            Execute Search Query
+          </button>
+        </div>
+
+        <div class="card">
+          <h2>Execution Diagnostics</h2>
+          <div class="grid-3" style="margin-bottom: 16px;">
+            <div class="stat-box">
+              <div class="stat-val" id="diag-time">0.0 ms</div>
+              <div class="stat-label">Response Time</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-val" id="diag-cache">MISS</div>
+              <div class="stat-label">Cache Status</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-val" id="diag-count">0</div>
+              <div class="stat-label">Matches Found</div>
+            </div>
+          </div>
+          <div id="diag-details" style="font-size:0.8rem; color:var(--text-muted);">
+            Submit a search to inspect algorithmic ranking and filter pushdown evidence.
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Ranked Search Results</h2>
+        <div id="search-results-list">
+          <p style="color:var(--text-muted); font-size:0.85rem;">Click 'Execute Search Query' to view filtered and
+            ranked results.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 2: CATALOGUE MANAGER -->
+    <div id="tab-manager" class="tab-content">
+      <div class="grid-2">
+        <!-- Section A: Import Validation -->
+        <div class="card">
+          <h2>Validate Batch Ingestion</h2>
+          <p class="desc">Bloom Filter membership prefilter + MinHash LSH and Fingerprint duplicate detection.</p>
+          <div class="form-group">
+            <label>Batch Items (JSON format)</label>
+            <textarea id="import-json" rows="7">[
+  {
+    "id": "IMPORT_001",
+    "title": "ThinkBook 14 Lightweight Laptop - Discount Edition",
+    "description": "Ultra-portable 14-inch laptop with 16GB RAM, fast AMD Ryzen 5, ideal for Python programming and software engineering! Special discount offer.",
+    "category_path": "Electronics/Computers/Laptops",
+    "price": 53999,
+    "stock": 10
+  },
+  {
+    "id": "IMPORT_002",
+    "title": "Ultra-thin Mechanical Keyboard with Red Switches",
+    "description": "Low profile mechanical keyboard for software developers and fast typists.",
+    "category_path": "Electronics/Accessories/Keyboards",
+    "price": 4999,
+    "stock": 25
+  }
+]</textarea>
+          </div>
+          <button class="btn btn-purple" onclick="runValidateImports()">Run Pre-Ingestion Validation</button>
+          <div id="import-validation-results" style="margin-top:16px;"></div>
+        </div>
+
+        <!-- Section B: Inventory Update -->
+        <div class="card">
+          <h2>Inventory & Versioning Update</h2>
+          <p class="desc">Updates stock/price creating a new immutable catalogue version; invalidates stale cache.</p>
+          <div class="form-group">
+            <label>Product ID</label>
+            <input type="text" id="inv-pid" value="P001">
+          </div>
+          <div class="grid-2">
+            <div class="form-group">
+              <label>New Stock Units</label>
+              <input type="number" id="inv-stock" value="45">
+            </div>
+            <div class="form-group">
+              <label>New Price (INR)</label>
+              <input type="number" id="inv-price" value="52999">
+            </div>
+          </div>
+          <button class="btn" onclick="runUpdateInventory()">Commit Version Update</button>
+          <div id="inv-update-status" style="margin-top:14px; font-size:0.85rem;"></div>
+        </div>
+      </div>
+
+      <!-- Section C: Duplicate Review -->
+      <div class="card">
+        <h2>Duplicate Candidate Review (MinHash LSH & Fingerprints)</h2>
+        <p class="desc">Near-duplicate listings flagged by MinHash Jaccard similarity >= 0.65</p>
+        <button class="btn btn-blue" onclick="loadDuplicateCandidates()" style="margin-bottom:14px;">Scan Catalogue
+          Duplicates</button>
+        <div id="duplicate-candidates-table"></div>
+      </div>
+    </div>
+
+    <!-- TAB 3: ANALYST & STREAMING -->
+    <div id="tab-analyst" class="tab-content">
+      <div class="card">
+        <h2>Real-Time Streaming Window (5-Minute Sliding Analytics)</h2>
+        <p class="desc">Bounded streaming state processed via Circular Ring Buffer, Count-Min Sketch and HyperLogLog.
+        </p>
+        <div class="grid-4" style="margin-bottom:16px;">
+          <div class="stat-box">
+            <div class="stat-val" id="stream-visitors">0</div>
+            <div class="stat-label">Unique Visitors (HLL)</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-val" id="stream-events">0</div>
+            <div class="stat-label">Active Events in Window</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-val" id="stream-revenue">₹0</div>
+            <div class="stat-label">Window Revenue</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-val" id="stream-p95">0.0 ms</div>
+            <div class="stat-label">Response p95 (T-Digest)</div>
+          </div>
+        </div>
+
+        <div class="grid-2" style="margin-bottom:16px;">
+          <div>
+            <h3 style="font-size:0.9rem; margin-bottom:8px; color:var(--text-heading);">Latency Percentiles (T-Digest
+              Quantiles)</h3>
+            <table>
+              <tr>
+                <th>Metric</th>
+                <th>Percentile</th>
+                <th>Observed Latency</th>
+              </tr>
+              <tr>
+                <td>Median</td>
+                <td>p50</td>
+                <td id="lat-p50">-</td>
+              </tr>
+              <tr>
+                <td>High Demand</td>
+                <td>p90</td>
+                <td id="lat-p90">-</td>
+              </tr>
+              <tr>
+                <td>SLA Threshold</td>
+                <td>p95</td>
+                <td id="lat-p95">-</td>
+              </tr>
+              <tr>
+                <td>Tail Latency</td>
+                <td>p99</td>
+                <td id="lat-p99">-</td>
+              </tr>
+            </table>
+          </div>
+          <div>
+            <h3 style="font-size:0.9rem; margin-bottom:8px; color:var(--text-heading);">Top Trending Products (Heavy
+              Hitters CMS)</h3>
+            <div id="top-trending-list" style="font-size:0.82rem;"></div>
+          </div>
+        </div>
+
+        <div style="display:flex; gap:12px; align-items:center;">
+          <button class="btn btn-blue" onclick="replayMoreEvents(100)">Replay 100 Seeded Events</button>
+          <button class="btn" onclick="loadAnalystDashboard()">Refresh Dashboard</button>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <!-- Historical Time Travel -->
+        <div class="card">
+          <h2>Catalogue Version History & Time-Travel</h2>
+          <p class="desc">Immutable snapshot history enabled by copy-on-write path sharing.</p>
+          <button class="btn btn-purple" onclick="loadVersionHistory()" style="margin-bottom:12px;">Load Version
+            Snapshots</button>
+          <div id="version-history-table"></div>
+        </div>
+
+        <!-- Shard & Replica Experiment -->
+        <div class="card">
+          <h2>Consistent Hash Sharding & Replica Experiment</h2>
+          <p class="desc">Partition distribution across 3 physical shards with virtual nodes and read replicas.</p>
+          <button class="btn btn-blue" onclick="loadShardExperiment()" style="margin-bottom:12px;">Run Shard Cluster
+            Experiment</button>
+          <div id="shard-experiment-results"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 4: ALGORITHM WORKBENCH -->
+    <div id="tab-workbench" class="tab-content">
+      <div class="card">
+        <h2>Algorithm Engineering Workbench (Milestones M1 – M6)</h2>
+        <p class="desc">Direct verification of hardware effects, probabilistic error bounds, and retrieval benchmarks.
+        </p>
+        <div style="display:flex; gap:12px; margin-bottom:16px; flex-wrap:wrap;">
+          <button class="btn" onclick="runWorkbenchModule(1)">Benchmark M1: Memory Layout & Scan</button>
+          <button class="btn btn-blue" onclick="runWorkbenchModule(3)">Benchmark M3: Probabilistic Summaries</button>
+          <button class="btn btn-purple" onclick="runWorkbenchModule(4)">Benchmark M4: HNSW Vector Recall</button>
+        </div>
+        <div id="workbench-output">
+          <pre>Select an algorithm benchmark above to run reproducible experiments.</pre>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    const API_BASE = "";
+
+    function switchTab(tabId) {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+      event.target.classList.add('active');
+      document.getElementById(tabId).classList.add('active');
+
+      if (tabId === 'tab-analyst') {
+        loadAnalystDashboard();
+      }
+    }
+
+    // 1. Customer Search
+    async function runCustomerSearch() {
+      const query = document.getElementById('cust-query').value;
+      const maxPrice = parseFloat(document.getElementById('cust-max-price').value) || null;
+      const category = document.getElementById('cust-category').value || null;
+      const method = document.getElementById('cust-method').value;
+      const inStock = document.getElementById('cust-in-stock').checked;
+
+      try {
+        const res = await fetch(`${API_BASE}/api/customer/search`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            query_text: query,
+            max_price: maxPrice,
+            category_path: category,
+            method: method,
+            in_stock_only: inStock,
+            k: 10
+          })
+        });
+        const data = await res.json();
+
+        document.getElementById('diag-time').innerText = `${data.elapsed_ms} ms`;
+        document.getElementById('diag-cache').innerText = data.cache_hit ? 'HIT' : 'MISS';
+        document.getElementById('diag-cache').style.color = data.cache_hit ? '#7ee787' : '#f0883e';
+        document.getElementById('diag-count').innerText = data.results_count;
+
+        document.getElementById('badge-version').innerText = `Catalogue: v${data.catalogue_version}`;
+
+        let html = "";
+        if (data.results.length === 0) {
+          html = "<p style='color:var(--red); padding:12px;'>No products matched the given query and price/stock filters.</p>";
+        } else {
+          data.results.forEach(item => {
+            const p = item.product;
+            html += `
+            <div class="product-card">
+              <div>
+                <h3>#${item.rank} ${p.title}</h3>
+                <div class="product-meta">${p.id} &bull; ${p.category_path} &bull; Version: v${p.version}</div>
+                <div style="font-size:0.82rem; color:var(--text);">${p.description}</div>
+                <div class="product-tags">
+                  <span class="tag green">RRF Score: ${item.score}</span>
+                  <span class="tag">Lex: ${item.lexical_score}</span>
+                  <span class="tag">Vec: ${item.vector_score}</span>
+                  ${item.match_reasons.map(r => `<span class="tag">${r}</span>`).join('')}
+                </div>
+              </div>
+              <div>
+                <div class="product-price">₹${p.price.toLocaleString('en-IN')}</div>
+                <div class="product-stock">${p.stock > 0 ? `In Stock: ${p.stock}` : '<span style="color:var(--red);">Out of Stock</span>'}</div>
+              </div>
+            </div>
+          `;
+          });
+        }
+        document.getElementById('search-results-list').innerHTML = html;
+      } catch (e) {
+        alert("Search failed: " + e);
+      }
+    }
+
+    // 2. Manager Actions
+    async function runValidateImports() {
+      try {
+        const raw = JSON.parse(document.getElementById('import-json').value);
+        const res = await fetch(`${API_BASE}/api/manager/validate-imports`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ products: raw })
+        });
+        const data = await res.json();
+        let html = "<table><tr><th>ID</th><th>Title</th><th>Status</th><th>Pre-filter Hit</th><th>Near Duplicates</th><th>Verdict</th></tr>";
+        data.validation_results.forEach(r => {
+          const color = r.status === 'APPROVED' ? '#7ee787' : (r.status === 'FLAGGED_FOR_REVIEW' ? '#f0883e' : '#f85149');
+          html += `<tr>
+          <td>${r.product_id}</td>
+          <td>${r.title}</td>
+          <td style="color:${color}; font-weight:600;">${r.status}</td>
+          <td>${r.bloom_prefilter_hit ? 'True' : 'False'}</td>
+          <td>${r.near_duplicates_found}</td>
+          <td>${r.reasons.join('; ') || 'Valid new product'}</td>
+        </tr>`;
+        });
+        html += "</table>";
+        document.getElementById('import-validation-results').innerHTML = html;
+      } catch (e) {
+        alert("Invalid JSON or validation error: " + e);
+      }
+    }
+
+    async function runUpdateInventory() {
+      const pid = document.getElementById('inv-pid').value;
+      const stock = parseInt(document.getElementById('inv-stock').value);
+      const price = parseFloat(document.getElementById('inv-price').value) || null;
+
+      try {
+        const res = await fetch(`${API_BASE}/api/manager/update-inventory`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ product_id: pid, new_stock: stock, new_price: price })
+        });
+        const data = await res.json();
+        document.getElementById('inv-update-status').innerHTML = `
+        <span style="color:#7ee787;">Successfully committed! New Catalogue Version: <b>v${data.new_version}</b>. Cache invalidated.</span>
+      `;
+        document.getElementById('badge-version').innerText = `Catalogue: v${data.new_version}`;
+      } catch (e) {
+        alert("Inventory update failed: " + e);
+      }
+    }
+
+    async function loadDuplicateCandidates() {
+      try {
+        const res = await fetch(`${API_BASE}/api/manager/duplicate-candidates`);
+        const dups = await res.json();
+        let html = "<table><tr><th>Product A</th><th>Product B</th><th>Jaccard Similarity</th><th>MinHash Est.</th><th>Type</th></tr>";
+        dups.forEach(d => {
+          html += `<tr>
+          <td>${d.product_a.id} - ${d.product_a.title}</td>
+          <td>${d.product_b.id} - ${d.product_b.title}</td>
+          <td style="color:#f0883e; font-weight:600;">${(d.jaccard_similarity * 100).toFixed(1)}%</td>
+          <td>${(d.minhash_est_similarity * 100).toFixed(1)}%</td>
+          <td>${d.is_exact_match ? '<span style="color:var(--red);">Exact Match</span>' : 'Near Duplicate'}</td>
+        </tr>`;
+        });
+        html += "</table>";
+        document.getElementById('duplicate-candidates-table').innerHTML = html;
+      } catch (e) {
+        alert("Failed loading duplicates: " + e);
+      }
+    }
+
+    // 3. Analyst Dashboard
+    async function loadAnalystDashboard() {
+      try {
+        const res = await fetch(`${API_BASE}/api/analyst/streaming-dashboard`);
+        const data = await res.json();
+
+        const snap = data.sliding_window_analytics;
+        document.getElementById('stream-visitors').innerText = snap.estimated_unique_visitors.toLocaleString();
+        document.getElementById('stream-events').innerText = snap.active_events_in_window.toLocaleString();
+        document.getElementById('stream-revenue').innerText = `₹${snap.total_revenue.toLocaleString('en-IN')}`;
+        document.getElementById('stream-p95').innerText = `${snap.latency_percentiles_ms.p95} ms`;
+
+        document.getElementById('lat-p50').innerText = `${snap.latency_percentiles_ms.p50} ms`;
+        document.getElementById('lat-p90').innerText = `${snap.latency_percentiles_ms.p90} ms`;
+        document.getElementById('lat-p95').innerText = `${snap.latency_percentiles_ms.p95} ms`;
+        document.getElementById('lat-p99').innerText = `${snap.latency_percentiles_ms.p99} ms`;
+
+        let topHtml = "<table><tr><th>Product</th><th>Interactions</th></tr>";
+        data.top_trending_products.forEach(t => {
+          topHtml += `<tr><td>${t.product_id} - ${t.title}</td><td style="color:#7ee787; font-weight:600;">${t.event_count}</td></tr>`;
+        });
+        topHtml += "</table>";
+        document.getElementById('top-trending-list').innerHTML = topHtml;
+      } catch (e) {
+        console.error(e);
+      }
+    }
+
+    async function replayMoreEvents(count) {
+      try {
+        await fetch(`${API_BASE}/api/analyst/replay-events`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ count: count })
+        });
+        loadAnalystDashboard();
+      } catch (e) {
+        alert("Replay failed: " + e);
+      }
+    }
+
+    async function loadVersionHistory() {
+      try {
+        const res = await fetch(`${API_BASE}/api/analyst/historical-totals`);
+        const data = await res.json();
+        let html = "<table><tr><th>Version</th><th>Products</th><th>Units</th><th>Total Valuation</th><th>Checksum</th><th>Change</th></tr>";
+        data.forEach(v => {
+          html += `<tr>
+          <td>v${v.version}</td>
+          <td>${v.product_count}</td>
+          <td>${v.total_inventory_units}</td>
+          <td>₹${v.total_inventory_value.toLocaleString('en-IN')}</td>
+          <td><code>${v.catalogue_hash}</code></td>
+          <td>${v.change_description}</td>
+        </tr>`;
+        });
+        html += "</table>";
+        document.getElementById('version-history-table').innerHTML = html;
+      } catch (e) {
+        alert("Failed loading versions: " + e);
+      }
+    }
+
+    async function loadShardExperiment() {
+      try {
+        const res = await fetch(`${API_BASE}/api/analyst/shard-experiment`);
+        const data = await res.json();
+        let html = "<pre>" + JSON.stringify(data, null, 2) + "</pre>";
+        document.getElementById('shard-experiment-results').innerHTML = html;
+      } catch (e) {
+        alert("Shard experiment failed: " + e);
+      }
+    }
+
+    // 4. Workbench
+    async function runWorkbenchModule(mod) {
+      document.getElementById('workbench-output').innerHTML = "<pre>Executing benchmark across project data...</pre>";
+      try {
+        const res = await fetch(`${API_BASE}/api/workbench/module/${mod}`);
+        const data = await res.json();
+        document.getElementById('workbench-output').innerHTML = "<pre>" + JSON.stringify(data, null, 2) + "</pre>";
+      } catch (e) {
+        alert("Workbench run failed: " + e);
+      }
+    }
+
+    // Auto-init search on load
+    window.addEventListener('DOMContentLoaded', () => {
+      runCustomerSearch();
+    });
+  </script>
+</body>
+
+</html>

@@ -1,0 +1,18 @@
+{
+  "session": "L04_T04",
+  "module": "Module 1",
+  "co": "CO1",
+  "coi": "COI 3",
+  "btl": 4,
+  "capability": "Expected Complexity and Hash Fingerprints",
+  "input_fixture": {
+    "products": 20,
+    "fingerprint_bits": 64
+  },
+  "expected_result": "Fingerprint pre-check eliminates non-matches; matching fingerprint requires exact equality verification.",
+  "observed_result": {
+    "duplicate_detected": "P008 is identical duplicate of P002",
+    "verified_by_oracle": true
+  },
+  "individual_explanation": "Fingerprints reduce pairwise comparisons from O(N^2 * L) to O(N + C * L). Matching hash does not guarantee equality due to collision risk."
+}

@@ -1,0 +1,19 @@
+{
+  "session": "L11_T11",
+  "module": "Module 2",
+  "co": "CO2",
+  "coi": "COI 3",
+  "btl": 4,
+  "capability": "Persistent Data Structures & Copy-on-Write Versioning",
+  "input_fixture": {
+    "modified_product": "P001",
+    "new_stock": 40,
+    "new_price": 51999.0
+  },
+  "expected_result": "Version 1 remains unchanged; Version 2 stores modified copy with shared pointers.",
+  "observed_result": {
+    "v1_stock": 15,
+    "v2_stock": 40
+  },
+  "individual_explanation": "Copy-on-write path sharing isolates writes, providing point-in-time snapshot isolation."
+}
